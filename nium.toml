@@ -1,0 +1,4 @@
+project = "Nium"
+upstream_repository = "https://github.com/anomalyco/rune"
+upstream_revision = "3640fa19f1bd571c90d026432878199720c6f1af"
+automatic_updates = false

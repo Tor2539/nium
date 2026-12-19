@@ -1,0 +1,72 @@
+# Nium framework campaign
+
+## Product goal
+
+Build an independent Rust-native UI language and framework for beautiful, fast and stable
+desktop applications. Nium owns its language, compiler, retained native runtime, component
+kits and component studio.
+
+This campaign starts as a full-source, provenance-preserving fork of the immutable Rune
+revision recorded in `nium.toml`. It is not a WebView bridge or a rename-only wrapper. The
+upstream runtime is reused incrementally and every Nium-specific feature must pass its own
+behavior and native evidence gates.
+
+## Work packages and ordering
+
+### P0 — Source import and provenance
+
+- [x] Import the complete pinned source with history.
+- [x] Add machine-readable source version and no-automatic-update policy.
+- [x] Add offline license/provenance contract tests.
+- [x] Record the unmodified upstream Rust gate and native renderer result (52 inherited
+  failures remain open in `BASELINE_2026-12-19.md`).
+
+### P1 — Public Nium runtime foundation
+
+- [x] Introduce the public `nium` Rust facade without changing upstream GPU behavior.
+- [ ] Add a Nium-branded native workbench and deterministic frame/input tests.
+- [ ] Capture headless image, element tree and accessibility evidence.
+- [ ] Map internal crate identity migration into reversible, separately verified batches.
+
+### P2 — Nium language vertical slice
+
+- [ ] Token/span definitions and lexer diagnostics.
+- [ ] Component/state/view parser.
+- [ ] Typed component validation and useful diagnostics.
+- [ ] Rust code generation over the public `nium` facade.
+- [ ] Counter from `.nium`, including state mutation, Thai text and keyboard activation.
+- [ ] `nium` CLI check/format/build verification entry points.
+
+### P3 — Foundation Kit and Nymoru theme
+
+- [ ] Semantic color, typography, spacing, radius, elevation and motion tokens.
+- [ ] Core controls/forms/navigation/feedback/data components.
+- [ ] Keyboard/focus/accessible-state/variant story matrices.
+- [ ] Reduced motion, Thai text, minimum/wide layouts and high-DPI captures.
+
+### P4 — Agent Kit and Studio
+
+- [ ] Thread/timeline/composer/tool/approval/model/diff/agent-status components.
+- [ ] Local deterministic streaming and unknown-data fixtures.
+- [ ] Application shell and component explorer.
+- [ ] No live model usage or fabricated live-connection state.
+
+### P5 — Hardening and release candidates
+
+- [ ] macOS production-quality native gate first.
+- [ ] Windows/Linux build and runtime evidence separately recorded.
+- [ ] Native assistive-technology checks, GPU recovery, resize/memory/performance runs.
+- [ ] Manual operator-selected packaging/update policy only.
+
+## Parallel-lane boundaries
+
+Before P1 baseline lands, only source/provenance/specification work is allowed. After that
+checkpoint, compiler, component/theme, runtime-identity and studio work may use separate
+branches/worktrees with non-overlapping files. A focused green lane does not establish that
+the canonical Nium tree is green.
+
+## Completion states
+
+Use separate statuses for focused tests, canonical full gate, native window evidence,
+cross-platform evidence and manually approved release. Never call an imported upstream
+feature a Nium-verified feature until its corresponding Nium gate has run.
