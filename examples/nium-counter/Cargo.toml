@@ -6,6 +6,9 @@ license.workspace = true
 
 [dependencies]
 nium = { workspace = true }
+nium-theme = { workspace = true }
+nium-kit-core = { workspace = true }
+nium-kit-controls = { workspace = true }
 
 [build-dependencies]
 nium-compiler = { workspace = true }

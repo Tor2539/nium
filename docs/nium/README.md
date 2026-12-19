@@ -27,7 +27,8 @@ runtime base is the full Rune source tree at immutable upstream revision
    the Nium runtime or default application.
 6. Evidence is captured with the real headless renderer, element/accessibility trees and
    scripted input; a screenshot alone is not a behavior proof.
-7. Live Nymoru model/engine integration is outside this foundational framework track.
+7. External host and model integrations are outside Nium's standalone framework scope and
+   are not included in this repository.
 
 ## Current stage
 

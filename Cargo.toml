@@ -4,6 +4,14 @@ members = [
     "crates/nium",
     "crates/nium-lang",
     "crates/nium-compiler",
+    "crates/nium-theme",
+    "crates/nium-kit-core",
+    "crates/nium-kit-controls",
+    "crates/nium-kit-forms",
+    "crates/nium-kit-feedback",
+    "crates/nium-kit-data",
+    "crates/nium-kit-shell",
+    "crates/nium-kit-overlays",
     "crates/rune",
     "crates/rune-a11y",
     "crates/rune-alloc",
@@ -103,6 +111,7 @@ members = [
     "examples/android-hello",
     "examples/hello",
     "examples/nium-counter",
+    "examples/nium-kit-gallery",
     "examples/hello-400k",
     "examples/hello-floor",
     "examples/ios-hello",
@@ -157,6 +166,14 @@ default-members = [
     "crates/nium",
     "crates/nium-lang",
     "crates/nium-compiler",
+    "crates/nium-theme",
+    "crates/nium-kit-core",
+    "crates/nium-kit-controls",
+    "crates/nium-kit-forms",
+    "crates/nium-kit-feedback",
+    "crates/nium-kit-data",
+    "crates/nium-kit-shell",
+    "crates/nium-kit-overlays",
     "crates/rune",
     "crates/rune-a11y",
     "crates/rune-cli",
@@ -224,6 +241,14 @@ license = "MIT"
 nium = { path = "crates/nium" }
 nium-lang = { path = "crates/nium-lang" }
 nium-compiler = { path = "crates/nium-compiler" }
+nium-theme = { path = "crates/nium-theme" }
+nium-kit-core = { path = "crates/nium-kit-core" }
+nium-kit-controls = { path = "crates/nium-kit-controls" }
+nium-kit-forms = { path = "crates/nium-kit-forms" }
+nium-kit-feedback = { path = "crates/nium-kit-feedback" }
+nium-kit-data = { path = "crates/nium-kit-data" }
+nium-kit-shell = { path = "crates/nium-kit-shell" }
+nium-kit-overlays = { path = "crates/nium-kit-overlays" }
 procwatch = { path = "crates/procwatch" }
 rune = { path = "crates/rune", default-features = false }
 rune-a11y = { path = "crates/rune-a11y" }

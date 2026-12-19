@@ -1,0 +1,16 @@
+[package]
+name = "nium-kit-core"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+description = "Nium theme integration for the native component kit."
+
+[dependencies]
+nium-theme = { workspace = true }
+rune-kit-core = { workspace = true, features = ["table", "markdown", "menu", "extra-widgets"] }
+
+[dev-dependencies]
+nium = { workspace = true }
+
+[lints]
+workspace = true
