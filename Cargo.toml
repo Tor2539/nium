@@ -1,6 +1,7 @@
 [workspace]
 resolver = "3"
 members = [
+    "crates/nium",
     "crates/rune",
     "crates/rune-a11y",
     "crates/rune-alloc",
@@ -150,6 +151,7 @@ members = [
 # rune-i18n (`icu_provider/sync`, `writeable/default`, `smallvec/const_generics`); pass
 # `--workspace` to check everything.
 default-members = [
+    "crates/nium",
     "crates/rune",
     "crates/rune-a11y",
     "crates/rune-cli",
@@ -214,6 +216,7 @@ license = "MIT"
 
 [workspace.dependencies]
 # Internal workspace crates.
+nium = { path = "crates/nium", default-features = false }
 procwatch = { path = "crates/procwatch" }
 rune = { path = "crates/rune", default-features = false }
 rune-a11y = { path = "crates/rune-a11y" }

@@ -18,11 +18,12 @@ behavior and native evidence gates.
 - [x] Import the complete pinned source with history.
 - [x] Add machine-readable source version and no-automatic-update policy.
 - [x] Add offline license/provenance contract tests.
-- [ ] Record the unmodified upstream Rust gate and native renderer result.
+- [x] Record the unmodified upstream Rust gate and native renderer result (52 inherited
+  failures remain open in `BASELINE_2026-12-19.md`).
 
 ### P1 — Public Nium runtime foundation
 
-- [ ] Introduce the public `nium` Rust facade without changing upstream GPU behavior.
+- [x] Introduce the public `nium` Rust facade without changing upstream GPU behavior.
 - [ ] Add a Nium-branded native workbench and deterministic frame/input tests.
 - [ ] Capture headless image, element tree and accessibility evidence.
 - [ ] Map internal crate identity migration into reversible, separately verified batches.
