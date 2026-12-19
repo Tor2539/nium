@@ -2,6 +2,8 @@
 resolver = "3"
 members = [
     "crates/nium",
+    "crates/nium-lang",
+    "crates/nium-compiler",
     "crates/rune",
     "crates/rune-a11y",
     "crates/rune-alloc",
@@ -152,6 +154,8 @@ members = [
 # `--workspace` to check everything.
 default-members = [
     "crates/nium",
+    "crates/nium-lang",
+    "crates/nium-compiler",
     "crates/rune",
     "crates/rune-a11y",
     "crates/rune-cli",
@@ -217,6 +221,8 @@ license = "MIT"
 [workspace.dependencies]
 # Internal workspace crates.
 nium = { path = "crates/nium", default-features = false }
+nium-lang = { path = "crates/nium-lang" }
+nium-compiler = { path = "crates/nium-compiler" }
 procwatch = { path = "crates/procwatch" }
 rune = { path = "crates/rune", default-features = false }
 rune-a11y = { path = "crates/rune-a11y" }
