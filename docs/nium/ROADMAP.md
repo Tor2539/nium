@@ -30,12 +30,16 @@ behavior and native evidence gates.
 
 ### P2 — Nium language vertical slice
 
-- [ ] Token/span definitions and lexer diagnostics.
-- [ ] Component/state/view parser.
-- [ ] Typed component validation and useful diagnostics.
-- [ ] Rust code generation over the public `nium` facade.
-- [ ] Counter from `.nium`, including state mutation, Thai text and keyboard activation.
-- [ ] `nium` CLI check/format/build verification entry points.
+- [x] Token/span definitions and lexer diagnostics for the initial element subset.
+- [x] Component/state/view parser.
+- [x] Typed component validation and useful diagnostics.
+- [x] Safe inline Rust code generation over the public `nium` facade.
+- [x] Counter from `.nium`, including state mutation, Thai text and keyboard activation.
+- [x] `niumc` source checking/Rust emission (`nium` project CLI and formatter remain pending).
+
+See `LANGUAGE_EVIDENCE.md` for the enforced test matrix and actual Counter frame. Full
+collections/imports/style contracts and the complete project CLI are later language phases,
+not completed by this slice.
 
 ### P3 — Foundation Kit and Nymoru theme
 

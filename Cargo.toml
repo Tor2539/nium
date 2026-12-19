@@ -102,6 +102,7 @@ members = [
     "examples/android-gallery",
     "examples/android-hello",
     "examples/hello",
+    "examples/nium-counter",
     "examples/hello-400k",
     "examples/hello-floor",
     "examples/ios-hello",
@@ -220,7 +221,7 @@ license = "MIT"
 
 [workspace.dependencies]
 # Internal workspace crates.
-nium = { path = "crates/nium", default-features = false }
+nium = { path = "crates/nium" }
 nium-lang = { path = "crates/nium-lang" }
 nium-compiler = { path = "crates/nium-compiler" }
 procwatch = { path = "crates/procwatch" }

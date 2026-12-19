@@ -927,6 +927,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "nium-counter"
+version = "0.1.0"
+dependencies = [
+ "nium",
+ "nium-compiler",
+]
+
+[[package]]
 name = "nium-lang"
 version = "0.1.0"
 

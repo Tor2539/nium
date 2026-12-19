@@ -6,20 +6,32 @@ use nium_lang::{Action, AttributeValue, Element, Expr, PrimitiveType};
 use crate::hir::TypedComponent;
 
 pub(crate) fn generate(component: &TypedComponent<'_>) -> String {
-    let mut output = String::new();
-    output.push_str("#![forbid(unsafe_code)]\n\nuse nium::{Cx, El, col, el, row, text};\n\n");
+    let module_name = snake_case(&component.source.name);
+    let mut output =
+        format!("#[forbid(unsafe_code)]\npub mod {module_name} {{\nuse nium::{{Cx, El}};\n\n");
     state_declaration(&mut output, component);
     view_function(&mut output, component);
+    output.push_str("}\n");
     output
 }
 
 fn state_declaration(output: &mut String, component: &TypedComponent<'_>) {
     let source = component.source;
+    let derive_default = source
+        .states
+        .iter()
+        .all(|state| is_default_literal(&state.initial));
+    if derive_default {
+        output.push_str("#[derive(Default)]\n");
+    }
     writeln!(output, "pub struct {}State {{", source.name).unwrap();
     for state in &source.states {
         writeln!(output, "    pub {}: {},", state.name, rust_type(state.ty)).unwrap();
     }
     output.push_str("}\n\n");
+    if derive_default {
+        return;
+    }
     writeln!(output, "impl Default for {}State {{", source.name).unwrap();
     writeln!(output, "    fn default() -> Self {{\n        Self {{").unwrap();
     for state in &source.states {
@@ -66,15 +78,11 @@ fn element_value(
 ) -> String {
     match element.name.as_str() {
         "Column" | "Row" => {
-            let constructor = if element.name == "Column" {
-                "col()"
+            let mut output = if element.name == "Column" {
+                "nium::col().w_full().h_full().center()".to_owned()
             } else {
-                "row()"
+                "nium::row()".to_owned()
             };
-            let mut output = constructor.to_owned();
-            if element.name == "Column" {
-                output.push_str(".w_full().h_full().center()");
-            }
             for attribute in &element.attributes {
                 let AttributeValue::Expression(expression) = &attribute.value else {
                     unreachable!("validated style")
@@ -99,7 +107,7 @@ fn element_value(
 }
 
 fn button_expression(element: &Element, component: &str) -> String {
-    let mut output = "el()".to_owned();
+    let mut output = "nium::el()".to_owned();
     for attribute in &element.attributes {
         match (attribute.name.as_str(), &attribute.value) {
             ("key", AttributeValue::Expression(Expr::String(key))) => {
@@ -108,7 +116,7 @@ fn button_expression(element: &Element, component: &str) -> String {
             ("label", AttributeValue::Expression(label)) => {
                 write!(
                     output,
-                    ".label({}).focusable(true).min_h(44.0).center().padding(8.0f32)",
+                    ".label({}).focusable(true).press_on_return().min_h(44.0).center().padding(8.0f32)",
                     string_reference(label)
                 )
                 .unwrap();
@@ -135,7 +143,7 @@ fn button_expression(element: &Element, component: &str) -> String {
     };
     write!(
         output,
-        ".child(text({}).color(theme.text))",
+        ".child(nium::text({}).color(theme.text))",
         string_reference(expression)
     )
     .unwrap();
@@ -144,11 +152,14 @@ fn button_expression(element: &Element, component: &str) -> String {
 
 fn text_expression(expression: &Expr, types: &BTreeMap<&str, PrimitiveType>) -> String {
     match expression {
-        Expr::String(value) => format!("text({value:?})"),
+        Expr::String(value) => format!("nium::text({value:?})"),
         Expr::Binding(name) if types.get(name.as_str()) == Some(&PrimitiveType::String) => {
-            format!("text(state.{name}.as_str())")
+            format!("nium::text(state.{name}.as_str())")
         }
-        _ => format!("text(format!(\"{{}}\", {}))", value_reference(expression)),
+        _ => format!(
+            "nium::text(format!(\"{{}}\", {}))",
+            value_reference(expression)
+        ),
     }
 }
 
@@ -198,6 +209,16 @@ fn state_value(expression: &Expr) -> String {
     match expression {
         Expr::String(value) => format!("{value:?}.to_owned()"),
         _ => value_reference(expression),
+    }
+}
+
+fn is_default_literal(expression: &Expr) -> bool {
+    match expression {
+        Expr::Bool(value) => !value,
+        Expr::Int(value) => *value == 0,
+        Expr::Float(value) => value.to_bits() == 0,
+        Expr::String(value) => value.is_empty(),
+        Expr::Binding(_) => false,
     }
 }
 

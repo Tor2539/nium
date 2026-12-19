@@ -22,14 +22,23 @@ component Counter {
 #[test]
 fn generates_deterministic_typed_rust_counter() {
     let generated = compile_source(COUNTER).unwrap();
-    assert!(generated.starts_with("#![forbid(unsafe_code)]"));
+    assert!(generated.starts_with("#[forbid(unsafe_code)]\npub mod counter {"));
     assert!(generated.contains("pub struct CounterState"));
     assert!(generated.contains("pub count: i64"));
-    assert!(generated.contains("impl Default for CounterState"));
+    assert!(generated.contains("#[derive(Default)]"));
     assert!(generated.contains("format!(\"{}\", state.count)"));
     assert!(generated.contains("state.count += 1"));
     assert!(generated.contains("pub fn app() -> nium::AppSpec<CounterState>"));
     assert_eq!(generated, compile_source(COUNTER).unwrap());
+}
+
+#[test]
+fn preserves_nonzero_state_initializers_in_manual_default() {
+    let generated =
+        compile_source("component Score { state count: Int = 7 view { Text(count) } }").unwrap();
+    assert!(generated.contains("impl Default for ScoreState"));
+    assert!(generated.contains("count: 7"));
+    assert!(!generated.contains("#[derive(Default)]"));
 }
 
 #[test]
