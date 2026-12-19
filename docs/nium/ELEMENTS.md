@@ -73,6 +73,18 @@ fn first_recipe(kit: &NiumKit) -> nium::El {
 Every preview callback includes the stable recipe ID and a typed `EventAction`. The sample labels
 and content belong to previews only; application composition does not require those sample values.
 
+## Shared visual direction
+
+Nium's light and dark palettes use neutral surfaces, restrained violet accents, and explicit text /
+focus contrast. The kit resolver centrally applies a 14-point control style, 12-point secondary
+labels, 32-point regular buttons and text fields, and the `6 / 8 / 12 / 16` radius ladder. These
+values live in `nium-theme` and `nium-kit-core`; individual recipes do not carry screenshot-only
+color or size overrides. The studio keeps a dense, task-oriented desktop composition while giving
+its page heading, actions, statistics and working panels distinct visual weight.
+
+The [modern visual comparison](../../captures/nium-modern/INDEX.md) shows before/after native GPU
+renders. These are design-system changes, not a React or web-runtime dependency.
+
 ## Visual catalogue
 
 The [100-component capture index](../../captures/nium-elements-100/INDEX.md) links to 100 separate

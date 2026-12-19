@@ -8,7 +8,7 @@ import subprocess
 
 ROOT = Path("captures/nium-elements-100")
 CELL_WIDTH = 540
-CELL_HEIGHT = 484
+CELL_HEIGHT = 512
 COLUMNS = 2
 ROWS = 5
 
@@ -46,6 +46,7 @@ def write_index(records: list[dict], sheets: list[Path]) -> None:
         "",
         "Every image below is an individual offscreen GPU render, not a mockup or image-generation result.",
         "The `elements/` folder contains all 100 full-size PNGs. Contact sheets are viewing aids only.",
+        "For the matching studio theme and before/after views, see the [modern visual comparison](../nium-modern/INDEX.md).",
         "",
         "## Contact sheets",
         "",
@@ -78,7 +79,7 @@ def main() -> None:
         path = Path(record["path"])
         if not path.is_file():
             raise FileNotFoundError(path)
-        validate_png(path, (760, 680))
+        validate_png(path, (760, 720))
     expected = {Path(record["path"]).name for record in records}
     actual = {path.name for path in (ROOT / "elements").glob("*.png")}
     if actual != expected:

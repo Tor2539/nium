@@ -80,6 +80,20 @@ Add `--script captures/nium-elements/light.json` (or another included script) be
 an interaction-driven scene. The narrow scene uses `--size 800x700` and the
 `studio-dark-800[-tree].{png,json}` output names.
 
+## Shared visual-direction verification
+
+The shared theme now uses neutral surfaces and explicit violet accents. Regular buttons, square icon
+buttons and text fields use a 32-point default height; the ordinary control style is 14 points and
+secondary labels are 12 points. `crates/nium-theme/tests/palette.rs` checks the authored colors,
+body/muted-text contrast, primary-button foreground contrast and focus contrast.
+`crates/nium-kit-core/tests/theme.rs` covers the shared type/metric values and accent-text contrast.
+
+The first new dark accent failed the existing 4.5:1 foreground test at 4.234:1. It was replaced by a
+darker button-fill violet; lighter violets are reserved for dark-theme accent text/focus. No contrast
+threshold was relaxed. The [before/after capture index](../../captures/nium-modern/INDEX.md) records
+the resulting studio in both appearances. Updated wide, narrow, catalog and DesktopShell captures
+were opened for visual inspection; the light and dark scripts also exercise real theme actions.
+
 ## 100 individual native component captures
 
 [`captures/nium-elements-100/INDEX.md`](../../captures/nium-elements-100/INDEX.md) links to **100
@@ -89,7 +103,7 @@ MetricCard 6, EmptyState 5, PageHeader 5, FormGrid 5, Toolbar 5, and DesktopShel
 review set all 15 families and multiple named variants rather than 100 repetitions of one default.
 
 `cargo run -p nium-elements-studio --bin element-capture` renders the sequence through one
-`HeadlessStepper` / GPU device at 760×680 with scale 1, strict element keys, and GPU timestamps off.
+`HeadlessStepper` / GPU device at 760×720 with scale 1, strict element keys, and GPU timestamps off.
 It checks layout overflow, duplicate keys and RGBA buffer length for each recipe. PNG encoding and
 writes run on a bounded worker channel (capacity two) rather than doing file I/O in the frame loop.
 The output includes a manifest and all 100 individual files. `python3 scripts/nium/contact_sheets.py`
@@ -99,10 +113,27 @@ and PNG dimensions.
 
 The current run completed all 100 captures with no capture-time overflow or duplicate-key finding.
 Automated post-capture inspection confirmed 100 unique IDs, the allocation above, all 100 PNGs at
-760×680, and all 10 sheets at 1,080×2,420. These are static native-renderer evidence only; they do
+760×720, and all 10 sheets at 1,080×2,560. These are static native-renderer evidence only; they do
 not add screen-reader or cross-platform verification. Visual review caught the eight-field Spacious
-FormGrid overlapping the header and ID at the initial shorter viewport; the final 760×680 canvas
+FormGrid overlapping the header and ID at the initial shorter viewport; the final 760×720 canvas
 keeps every field and the metadata separate, and all 100 images were regenerated at that size.
+
+## Final Nium-owned gate
+
+The final visual tree passed:
+
+```sh
+cargo test -p nium -p nium-lang -p nium-compiler -p nium-theme \
+  -p nium-kit-core -p nium-kit-controls -p nium-kit-forms -p nium-kit-feedback \
+  -p nium-kit-data -p nium-kit-shell -p nium-kit-overlays -p nium-elements \
+  -p nium-elements-studio -p nium-kit-gallery
+```
+
+This produced **47 passed, 0 failed across 47 test binaries**, including the 17 focused element /
+studio integration tests. `cargo clippy` with the same package list, `--all-targets --no-deps` and
+`-D warnings` also passed. `python3 scripts/nium/check_independence.py` passed on 76 owned source
+files; its two-test negative suite and `python3 scripts/nium/check_foundation.py` passed as well.
+Raw test and clippy logs remain outside Git.
 
 ## Remaining boundaries
 

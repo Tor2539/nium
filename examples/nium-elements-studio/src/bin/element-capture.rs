@@ -13,7 +13,7 @@ use nium_kit_core::{NiumTheme, kit};
 use nium_kit_feedback::Badge;
 
 const CAPTURE_WIDTH: f32 = 760.0;
-const CAPTURE_HEIGHT: f32 = 680.0;
+const CAPTURE_HEIGHT: f32 = 720.0;
 
 #[derive(Default)]
 struct CaptureState {
@@ -31,25 +31,43 @@ fn view(state: &CaptureState, _: &mut Cx<CaptureState>) -> El {
         .h_full()
         .min_w(0.0)
         .min_h(0.0)
-        .padding(20.0)
+        .padding(24.0)
         .gap(12.0)
         .fill(kit.c.page)
         .child(
             row()
-                .gap(10.0)
+                .w_full()
+                .min_w(0.0)
+                .gap(16.0)
                 .center_y()
-                .child(Badge::new(recipe.family().as_str()).build(&kit))
-                .child(Badge::new(format!("{:03}", recipe.number())).build(&kit)),
-        )
-        .child(
-            text(recipe.name())
-                .font(TextStyle {
-                    size: 21.0,
-                    line_height: 27.0,
-                    ..kit.ty.ui_medium
-                })
-                .color(kit.c.text_base)
-                .wrap(),
+                .child(
+                    col()
+                        .grow(1.0)
+                        .min_w(0.0)
+                        .gap(5.0)
+                        .child(
+                            text(recipe.name())
+                                .font(TextStyle {
+                                    size: 24.0,
+                                    line_height: 30.0,
+                                    weight: 600.0,
+                                    ..kit.ty.body_medium
+                                })
+                                .color(kit.c.text_base)
+                                .wrap(),
+                        )
+                        .child(
+                            text(recipe.summary())
+                                .font(kit.ty.small)
+                                .color(kit.c.text_muted)
+                                .wrap(),
+                        ),
+                )
+                .child(
+                    Badge::new(recipe.family().as_str())
+                        .variant(nium_kit_feedback::BadgeVariant::Accent)
+                        .build(&kit),
+                ),
         )
         .child(
             col()
@@ -57,14 +75,32 @@ fn view(state: &CaptureState, _: &mut Cx<CaptureState>) -> El {
                 .grow(1.0)
                 .min_w(0.0)
                 .min_h(0.0)
+                .padding(20.0)
                 .center()
-                .child(preview.max_w(720.0)),
+                .fill(kit.c.bg_base)
+                .border(1.0, kit.c.border_base)
+                .radius(16.0)
+                .child(preview.max_w(680.0)),
         )
         .child(
-            text(recipe.id())
-                .font(kit.caption())
-                .color(kit.c.text_muted)
-                .wrap(),
+            row()
+                .w_full()
+                .min_w(0.0)
+                .gap(12.0)
+                .center_y()
+                .child(
+                    text(recipe.id())
+                        .font(kit.ty.mono)
+                        .color(kit.c.text_muted)
+                        .wrap()
+                        .grow(1.0)
+                        .min_w(0.0),
+                )
+                .child(
+                    text(format!("{:03}", recipe.number()))
+                        .font(kit.ty.small)
+                        .color(kit.c.text_muted),
+                ),
         )
 }
 

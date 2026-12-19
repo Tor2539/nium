@@ -70,10 +70,10 @@ pub fn sidebar(state: &State, kit: &NiumKit) -> El {
     }
     col()
         .key("studio/sidebar")
-        .w(216.0)
+        .w(232.0)
         .h_full()
         .min_h(0.0)
-        .padding(14.0)
+        .padding(16.0)
         .gap(12.0)
         .fill(kit.c.bg_deep)
         .child(
@@ -126,9 +126,9 @@ pub fn toolbar(state: &State, kit: &NiumKit) -> El {
     Toolbar::new()
         .title("Nium Elements")
         .leading(
-            Badge::new("1,000 recipes")
-                .variant(nium_kit_feedback::BadgeVariant::Accent)
-                .build(kit),
+            text("Component library")
+                .font(kit.ty.small)
+                .color(kit.c.text_muted),
         )
         .trailing(
             Button::new(appearance)

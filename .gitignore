@@ -27,6 +27,12 @@ demo/**/*-strip.png
 !/captures/nium-elements-100/*.png
 !/captures/nium-elements-100/INDEX.md
 !/captures/nium-elements-100/manifest.json
+!/captures/nium-modern/
+/captures/nium-modern/*
+!/captures/nium-modern/INDEX.md
+!/captures/nium-modern/before-studio.png
+!/captures/nium-modern/studio-dark.png
+!/captures/nium-modern/studio-light.png
 /.lab-output/
 __pycache__/
 *.pyc

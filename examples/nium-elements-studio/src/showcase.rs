@@ -1,7 +1,7 @@
-use nium::{El, col, row, text};
+use nium::{El, TextStyle, col, row, text};
 use nium_elements::{
     ButtonVariant, ControlSize, Density, EmptyLayout, EmptyState, FormColumns, FormGrid,
-    HeaderLeading, MetricCard, MetricLayout, PageHeader, Panel, PanelSurface, Tone, Trend,
+    MetricCard, MetricLayout, Panel, PanelSurface, Tone, Trend,
 };
 use nium_kit_controls::{Button, Slider, Switch};
 use nium_kit_core::NiumKit;
@@ -11,13 +11,70 @@ use nium_kit_forms::TextInput;
 
 use crate::{Page, State};
 
+fn overview_header(kit: &NiumKit) -> El {
+    row()
+        .key("showcase/overview")
+        .w_full()
+        .min_w(0.0)
+        .center_y()
+        .gap(16.0)
+        .child(
+            col()
+                .grow(1.0)
+                .min_w(0.0)
+                .gap(8.0)
+                .child(
+                    text("Build a beautiful native desktop")
+                        .font(TextStyle {
+                            size: 32.0,
+                            line_height: 40.0,
+                            weight: 600.0,
+                            ..kit.ty.body_medium
+                        })
+                        .color(kit.c.text_base)
+                        .wrap(),
+                )
+                .child(
+                    text("ชิ้นงาน UI ที่ใช้งานจริงสำหรับประกอบ Desktop ด้วย Rust — ปุ่ม กรอบ ฟอร์ม ข้อมูล และเลย์เอาต์ในชุดเดียว")
+                        .font(kit.ty.body)
+                        .color(kit.c.text_muted)
+                        .wrap(),
+                ),
+        )
+        .child(
+            row()
+                .gap(8.0)
+                .center_y()
+                .child(
+                    Button::new("Browse 1,000 recipes")
+                        .variant(ButtonVariant::Submit)
+                        .control_size(ControlSize::Regular)
+                        .on_press(|state: &mut State| {
+                            state.page = Page::Catalog;
+                            state.family = None;
+                            state.offset = 0;
+                        })
+                        .build(kit)
+                        .key("studio/browse"),
+                )
+                .child(
+                    Button::new("About")
+                        .variant(ButtonVariant::GhostMuted)
+                        .control_size(ControlSize::Regular)
+                        .on_press(|state: &mut State| state.dialog_open = true)
+                        .build(kit)
+                        .key("studio/dialog"),
+                ),
+        )
+}
+
 fn metrics(kit: &NiumKit) -> El {
     col()
         .key("showcase/metrics")
         .w_full()
         .min_w(0.0)
-        .auto_fit_columns(176.0)
-        .gap(10.0)
+        .auto_fit_columns(190.0)
+        .gap(12.0)
         .child(
             MetricCard::new("Native recipes", "1,000")
                 .detail("Concrete renderable configurations")
@@ -42,7 +99,7 @@ fn metrics(kit: &NiumKit) -> El {
         )
         .child(
             MetricCard::new("Appearances", "2")
-                .detail("Graphite lavender, light and dark")
+                .detail("Neutral surfaces, violet accents, light and dark")
                 .tone(Tone::Accent)
                 .trend(Trend::Flat)
                 .layout(MetricLayout::Inline)
@@ -205,41 +262,14 @@ fn event_panel(state: &State, kit: &NiumKit) -> El {
 }
 
 pub fn view(state: &State, kit: &NiumKit) -> El {
-    let header = PageHeader::new("Build a beautiful native desktop")
-        .description(
-            "ชิ้นงาน UI ที่ใช้งานจริงสำหรับประกอบ Desktop ด้วย Rust — ปุ่ม กรอบ ฟอร์ม ข้อมูล และเลย์เอาต์ในชุดเดียว",
-        )
-        .leading(HeaderLeading::Icon)
-        .density(Density::Compact)
-        .action(
-            Button::new("Browse 1,000 recipes")
-                .variant(ButtonVariant::Contrast)
-                .control_size(ControlSize::Small)
-                .on_press(|state: &mut State| {
-                    state.page = Page::Catalog;
-                    state.family = None;
-                    state.offset = 0;
-                })
-                .build(kit)
-                .key("studio/browse"),
-        )
-        .action(
-            Button::new("About")
-                .variant(ButtonVariant::GhostMuted)
-                .control_size(ControlSize::Small)
-                .on_press(|state: &mut State| state.dialog_open = true)
-                .build(kit)
-                .key("studio/dialog"),
-        )
-        .build(kit);
     col()
         .key("showcase")
         .w_full()
         .max_w_full()
         .min_w(0.0)
-        .padding(20.0)
-        .gap(14.0)
-        .child(header)
+        .padding(24.0)
+        .gap(20.0)
+        .child(overview_header(kit))
         .child(metrics(kit))
         .child(
             col()
@@ -247,7 +277,7 @@ pub fn view(state: &State, kit: &NiumKit) -> El {
                 .w_full()
                 .min_w(0.0)
                 .auto_fit_columns(320.0)
-                .gap(14.0)
+                .gap(16.0)
                 .child(interactive_panel(state, kit))
                 .child(state_panel(state, kit)),
         )

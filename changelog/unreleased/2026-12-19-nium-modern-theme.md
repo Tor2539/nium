@@ -1,0 +1,1 @@
+- Refined Nium's light/dark themes with neutral surfaces, measured violet-accent contrast, larger shared control and type metrics, a clearer studio hierarchy, and refreshed native component-capture evidence.

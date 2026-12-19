@@ -18,6 +18,43 @@ fn seed_tokens_become_native_kit_surfaces_controls_and_focus() {
 }
 
 #[test]
+fn modern_type_and_control_metrics_are_shared_by_all_nium_components() {
+    for theme in [NiumTheme::dark(), NiumTheme::light()] {
+        let native = kit(theme);
+        assert_eq!(native.ty.ui.size, 14.0);
+        assert_eq!(native.ty.small.size, 12.0);
+        assert_eq!(native.radius.md, 8.0);
+        assert_eq!(
+            native
+                .metrics
+                .button
+                .expect("button metrics")
+                .regular
+                .height,
+            32.0
+        );
+        assert_eq!(
+            native
+                .metrics
+                .icon_button
+                .expect("icon metrics")
+                .regular
+                .size,
+            32.0
+        );
+        assert_eq!(native.metrics.field.expect("field metrics").height, 32.0);
+        assert_eq!(native.c.submit_fg, theme.palette.on_accent);
+        assert_eq!(native.c.submit_icon, theme.palette.on_accent);
+        assert!(
+            nium_theme::contrast_ratio(native.c.text_accent, native.c.bg_base) >= 4.5,
+            "accent text contrast is {:.3} with dark={}",
+            nium_theme::contrast_ratio(native.c.text_accent, native.c.bg_base),
+            native.dark,
+        );
+    }
+}
+
+#[test]
 fn light_and_dark_kits_do_not_share_luminance() {
     let dark = kit(NiumTheme::dark());
     let light = kit(NiumTheme::light());

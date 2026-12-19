@@ -2,6 +2,7 @@
 
 Every image below is an individual offscreen GPU render, not a mockup or image-generation result.
 The `elements/` folder contains all 100 full-size PNGs. Contact sheets are viewing aids only.
+For the matching studio theme and before/after views, see the [modern visual comparison](../nium-modern/INDEX.md).
 
 ## Contact sheets
 
