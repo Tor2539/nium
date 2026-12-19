@@ -7,8 +7,9 @@ use crate::hir::TypedComponent;
 
 pub(crate) fn generate(component: &TypedComponent<'_>) -> String {
     let module_name = snake_case(&component.source.name);
-    let mut output =
-        format!("#[forbid(unsafe_code)]\npub mod {module_name} {{\nuse nium::{{Cx, El}};\n\n");
+    let mut output = format!(
+        "#[forbid(unsafe_code)]\npub mod {module_name} {{\nuse nium::{{Cx, El}};\nuse nium_theme::NiumTheme;\n\n"
+    );
     state_declaration(&mut output, component);
     view_function(&mut output, component);
     output.push_str("}\n");
@@ -55,7 +56,7 @@ fn view_function(output: &mut String, component: &TypedComponent<'_>) {
         source.name, source.name
     )
     .unwrap();
-    output.push_str("    let theme = nium::tok::theme(true);\n    ");
+    output.push_str("    let kit = nium_kit_core::kit(NiumTheme::dark());\n    ");
     output.push_str(&element_value(
         &source.view,
         &source.name,
@@ -79,9 +80,9 @@ fn element_value(
     match element.name.as_str() {
         "Column" | "Row" => {
             let mut output = if element.name == "Column" {
-                "nium::col().w_full().h_full().center()".to_owned()
+                "nium::col().w_full().h_full().center().fill(kit.c.page)".to_owned()
             } else {
-                "nium::row()".to_owned()
+                "nium::row().fill(kit.c.page)".to_owned()
             };
             for attribute in &element.attributes {
                 let AttributeValue::Expression(expression) = &attribute.value else {
@@ -107,32 +108,6 @@ fn element_value(
 }
 
 fn button_expression(element: &Element, component: &str) -> String {
-    let mut output = "nium::el()".to_owned();
-    for attribute in &element.attributes {
-        match (attribute.name.as_str(), &attribute.value) {
-            ("key", AttributeValue::Expression(Expr::String(key))) => {
-                write!(output, ".key({key:?})").unwrap();
-            }
-            ("label", AttributeValue::Expression(label)) => {
-                write!(
-                    output,
-                    ".label({}).focusable(true).press_on_return().min_h(44.0).center().padding(8.0f32)",
-                    string_reference(label)
-                )
-                .unwrap();
-            }
-            ("on_press", AttributeValue::Action(action)) => {
-                write!(
-                    output,
-                    ".on_press(|state: &mut {component}State| {{ {} }})",
-                    action_value(action)
-                )
-                .unwrap();
-            }
-            _ => unreachable!("validated Button"),
-        }
-    }
-    output.push_str(".fill(nium::tok::accent(0, true))");
     let label = element
         .attributes
         .iter()
@@ -141,17 +116,37 @@ fn button_expression(element: &Element, component: &str) -> String {
     let AttributeValue::Expression(expression) = &label.value else {
         unreachable!("validated label")
     };
-    write!(
-        output,
-        ".child(nium::text({}).color(theme.text))",
+    let mut output = format!(
+        "nium_kit_controls::Button::new({})",
         string_reference(expression)
-    )
-    .unwrap();
+    );
+    output.push_str(".variant(nium_kit_controls::ButtonVariant::Contrast).press_on_return(true)");
+    for attribute in &element.attributes {
+        if let ("on_press", AttributeValue::Action(action)) =
+            (attribute.name.as_str(), &attribute.value)
+        {
+            write!(
+                output,
+                ".on_press(|state: &mut {component}State| {{ {} }})",
+                action_value(action)
+            )
+            .unwrap();
+        }
+    }
+    let key = element
+        .attributes
+        .iter()
+        .find(|attribute| attribute.name == "key")
+        .expect("validated key");
+    let AttributeValue::Expression(Expr::String(key)) = &key.value else {
+        unreachable!("validated key")
+    };
+    write!(output, ".build(&kit).key({key:?})").unwrap();
     output
 }
 
 fn text_expression(expression: &Expr, types: &BTreeMap<&str, PrimitiveType>) -> String {
-    match expression {
+    let text = match expression {
         Expr::String(value) => format!("nium::text({value:?})"),
         Expr::Binding(name) if types.get(name.as_str()) == Some(&PrimitiveType::String) => {
             format!("nium::text(state.{name}.as_str())")
@@ -160,7 +155,8 @@ fn text_expression(expression: &Expr, types: &BTreeMap<&str, PrimitiveType>) -> 
             "nium::text(format!(\"{{}}\", {}))",
             value_reference(expression)
         ),
-    }
+    };
+    format!("{text}.color(kit.c.text_base)")
 }
 
 fn string_reference(expression: &Expr) -> String {

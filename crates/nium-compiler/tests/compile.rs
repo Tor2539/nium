@@ -28,6 +28,8 @@ fn generates_deterministic_typed_rust_counter() {
     assert!(generated.contains("#[derive(Default)]"));
     assert!(generated.contains("format!(\"{}\", state.count)"));
     assert!(generated.contains("state.count += 1"));
+    assert!(generated.contains("nium_kit_controls::Button::new("));
+    assert!(generated.contains("nium_kit_core::kit(NiumTheme::dark())"));
     assert!(generated.contains("pub fn app() -> nium::AppSpec<CounterState>"));
     assert_eq!(generated, compile_source(COUNTER).unwrap());
 }

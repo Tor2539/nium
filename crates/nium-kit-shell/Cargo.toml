@@ -1,0 +1,16 @@
+[package]
+name = "nium-kit-shell"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+description = "Nium-native application shell and navigation components."
+
+[dependencies]
+nium-kit-core = { workspace = true }
+rune-kit-core = { workspace = true, features = ["shell-layout"] }
+
+[dev-dependencies]
+nium = { workspace = true }
+
+[lints]
+workspace = true

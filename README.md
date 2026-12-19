@@ -10,7 +10,7 @@ runtime, GPU, text, input and accessibility layers. See `docs/nium/README.md` an
 license/provenance files.
 
 > **Current status:** the language vertical slice works locally on macOS. This is not yet a
-> complete language, a finished Nymoru theme kit, a cross-platform release or a green full
+> complete language, a complete Nium component suite, a cross-platform release or a green full
 > upstream runtime gate. See `docs/nium/ROADMAP.md` and `docs/nium/BASELINE_2026-12-19.md`.
 
 ## A component written in Nium
@@ -60,6 +60,23 @@ text, pointer-driven state changes and keyboard activation with Enter. Generated
 use stable keys and accessible button roles. The Counter image is actual renderer output;
 its appearance is an early default theme, not a finished visual-design system.
 
+## Independent theme and UI packages
+
+The Nium UI families are independent Rust packages, not a bundled application bridge:
+`nium-theme`, `nium-kit-core`, `nium-kit-controls`, `nium-kit-forms`, `nium-kit-feedback`,
+`nium-kit-data`, `nium-kit-shell` and `nium-kit-overlays`. They use a shared standalone theme
+while allowing applications to depend on only the families they need.
+
+Run the real component gallery with:
+
+```sh
+cargo run -p nium-kit-gallery
+```
+
+The gallery includes native buttons/switches, text editing, cards/callouts/badges/progress,
+Markdown, DiffView, SplitView/Sidebar and a real dialog. It runs entirely from local examples,
+with no host application, external model or backend integration.
+
 ## Current language boundary
 
 Implemented in the first slice:
@@ -72,7 +89,7 @@ Implemented in the first slice:
   incompatible event actions.
 
 Later work includes imports, collections, additional element/style contracts, a formatter,
-`nium` (not only `niumc`) project commands, the Nymoru Theme Kit, expanded Foundation and
+`nium` (not only `niumc`) project commands, the Nium Theme Kit, expanded Foundation and
 Agent UI kits, Nium Studio and native cross-platform evidence.
 
 ## Source provenance and licensing

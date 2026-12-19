@@ -47,7 +47,7 @@ PNG SHA-256:
 Tree SHA-256:
 `705b7524ecce68cfad4dc5aae10819f86ff04b1c0cb6fee4a4931401a524cbeb`
 
-This is a working default-theme demonstration, not a final Nymoru visual design or a
+This is a working default-theme demonstration, not a finished product visual design or a
 steady-state performance benchmark. Native visible-window, OS screen-reader, Windows and
 Linux verification remain separate work.
 
@@ -55,5 +55,5 @@ Linux verification remain separate work.
 
 The current compiler supports the actual Counter element subset only. Collections, imports,
 generic components, formatter commands, `nium` project-level CLI, rich styling, `TextInput`
-and additional kits remain roadmap work. The framework currently has no live Nymoru engine,
-model API, credentials or production desktop integration.
+and additional kits remain roadmap work. This standalone framework has no external engine,
+model API, credentials or host application integration.

@@ -932,11 +932,99 @@ version = "0.1.0"
 dependencies = [
  "nium",
  "nium-compiler",
+ "nium-kit-controls",
+ "nium-kit-core",
+ "nium-theme",
+]
+
+[[package]]
+name = "nium-kit-controls"
+version = "0.1.0"
+dependencies = [
+ "nium",
+ "nium-kit-core",
+ "rune-kit-core",
+]
+
+[[package]]
+name = "nium-kit-core"
+version = "0.1.0"
+dependencies = [
+ "nium",
+ "nium-theme",
+ "rune-kit-core",
+]
+
+[[package]]
+name = "nium-kit-data"
+version = "0.1.0"
+dependencies = [
+ "nium",
+ "nium-kit-core",
+ "rune-kit-core",
+]
+
+[[package]]
+name = "nium-kit-feedback"
+version = "0.1.0"
+dependencies = [
+ "nium",
+ "nium-kit-core",
+ "rune-kit-core",
+]
+
+[[package]]
+name = "nium-kit-forms"
+version = "0.1.0"
+dependencies = [
+ "nium",
+ "nium-kit-core",
+ "rune-kit-core",
+]
+
+[[package]]
+name = "nium-kit-gallery"
+version = "0.1.0"
+dependencies = [
+ "nium",
+ "nium-kit-controls",
+ "nium-kit-core",
+ "nium-kit-data",
+ "nium-kit-feedback",
+ "nium-kit-forms",
+ "nium-kit-overlays",
+ "nium-kit-shell",
+ "nium-theme",
+]
+
+[[package]]
+name = "nium-kit-overlays"
+version = "0.1.0"
+dependencies = [
+ "nium",
+ "nium-kit-core",
+ "rune-kit-core",
+]
+
+[[package]]
+name = "nium-kit-shell"
+version = "0.1.0"
+dependencies = [
+ "nium",
+ "nium-kit-core",
+ "rune-kit-core",
 ]
 
 [[package]]
 name = "nium-lang"
 version = "0.1.0"
+
+[[package]]
+name = "nium-theme"
+version = "0.1.0"
+dependencies = [
+ "rune-core",
+]
 
 [[package]]
 name = "nonmax"

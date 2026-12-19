@@ -41,14 +41,16 @@ See `LANGUAGE_EVIDENCE.md` for the enforced test matrix and actual Counter frame
 collections/imports/style contracts and the complete project CLI are later language phases,
 not completed by this slice.
 
-### P3 — Foundation Kit and Nymoru theme
+### P3 — Foundation Kit and Nium theme
 
-- [ ] Semantic color, typography, spacing, radius, elevation and motion tokens.
-- [ ] Core controls/forms/navigation/feedback/data components.
-- [ ] Keyboard/focus/accessible-state/variant story matrices.
-- [ ] Reduced motion, Thai text, minimum/wide layouts and high-DPI captures.
+- [x] Initial semantic color and measured-contrast tokens with dark/light schemes.
+- [ ] Complete typography, spacing, radius, elevation and motion token coverage.
+- [x] Separate native theme/core, controls, forms, feedback, data, shell and overlay packages.
+- [x] Initial interactive controls, text input, Markdown, DiffView, SplitView and Dialog evidence.
+- [ ] Complete keyboard/focus/accessible-state/variant story matrices.
+- [x] Thai text and overflow-free 1100×760 / 800×600 headless captures.
 
-### P4 — Agent Kit and Studio
+### P4 — Workflow Kit and Studio
 
 - [ ] Thread/timeline/composer/tool/approval/model/diff/agent-status components.
 - [ ] Local deterministic streaming and unknown-data fixtures.
