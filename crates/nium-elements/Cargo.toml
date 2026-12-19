@@ -1,0 +1,16 @@
+[package]
+name = "nium-elements"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+description = "One thousand native Nium component recipes and composable desktop elements."
+
+[dependencies]
+nium = { workspace = true }
+nium-kit-core = { workspace = true }
+nium-kit-controls = { workspace = true }
+nium-kit-data = { workspace = true }
+nium-kit-feedback = { workspace = true }
+
+[lints]
+workspace = true

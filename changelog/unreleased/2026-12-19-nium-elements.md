@@ -1,0 +1,1 @@
+- Added `nium-elements` with 1,000 tested native recipes across 15 families, reusable desktop composition builders, controlled preview events, and a searchable light/dark native component studio with bounded pagination and renderer evidence.

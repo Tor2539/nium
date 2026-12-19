@@ -11,7 +11,14 @@ demo/**/*-strip.png
 !demo/fx/glow-strip.png
 !demo/fx/motion-quarter-speed.mp4
 !demo/opencode/switch-strip.png
-/captures/
+/captures/*
+!/captures/nium-elements/
+/captures/nium-elements/*
+!/captures/nium-elements/*.png
+!/captures/nium-elements/catalog.json
+!/captures/nium-elements/desktop-recipe.json
+!/captures/nium-elements/top-tabs-recipe.json
+!/captures/nium-elements/light.json
 /.lab-output/
 __pycache__/
 *.pyc

@@ -1,0 +1,8 @@
+{
+  "events": [
+    { "t": 0.10, "type": "tap", "key": "studio/browse" },
+    { "t": 0.25, "focus_key": "studio/search", "ring": false },
+    { "t": 0.30, "type": "type", "text": "desktop top-tabs single compact", "every": 0.005 },
+    { "t": 0.80, "type": "tap", "key": "studio/result-0" }
+  ]
+}

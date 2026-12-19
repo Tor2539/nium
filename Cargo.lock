@@ -938,6 +938,33 @@ dependencies = [
 ]
 
 [[package]]
+name = "nium-elements"
+version = "0.1.0"
+dependencies = [
+ "nium",
+ "nium-kit-controls",
+ "nium-kit-core",
+ "nium-kit-data",
+ "nium-kit-feedback",
+]
+
+[[package]]
+name = "nium-elements-studio"
+version = "0.1.0"
+dependencies = [
+ "nium",
+ "nium-elements",
+ "nium-kit-controls",
+ "nium-kit-core",
+ "nium-kit-data",
+ "nium-kit-feedback",
+ "nium-kit-forms",
+ "nium-kit-overlays",
+ "nium-kit-shell",
+ "nium-theme",
+]
+
+[[package]]
 name = "nium-kit-controls"
 version = "0.1.0"
 dependencies = [

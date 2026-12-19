@@ -1,0 +1,5 @@
+{
+  "events": [
+    { "t": 0.10, "type": "tap", "key": "studio/browse" }
+  ]
+}

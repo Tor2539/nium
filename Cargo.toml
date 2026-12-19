@@ -12,6 +12,7 @@ members = [
     "crates/nium-kit-data",
     "crates/nium-kit-shell",
     "crates/nium-kit-overlays",
+    "crates/nium-elements",
     "crates/rune",
     "crates/rune-a11y",
     "crates/rune-alloc",
@@ -112,6 +113,7 @@ members = [
     "examples/hello",
     "examples/nium-counter",
     "examples/nium-kit-gallery",
+    "examples/nium-elements-studio",
     "examples/hello-400k",
     "examples/hello-floor",
     "examples/ios-hello",
@@ -174,6 +176,7 @@ default-members = [
     "crates/nium-kit-data",
     "crates/nium-kit-shell",
     "crates/nium-kit-overlays",
+    "crates/nium-elements",
     "crates/rune",
     "crates/rune-a11y",
     "crates/rune-cli",
@@ -249,6 +252,7 @@ nium-kit-feedback = { path = "crates/nium-kit-feedback" }
 nium-kit-data = { path = "crates/nium-kit-data" }
 nium-kit-shell = { path = "crates/nium-kit-shell" }
 nium-kit-overlays = { path = "crates/nium-kit-overlays" }
+nium-elements = { path = "crates/nium-elements" }
 procwatch = { path = "crates/procwatch" }
 rune = { path = "crates/rune", default-features = false }
 rune-a11y = { path = "crates/rune-a11y" }

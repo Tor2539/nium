@@ -47,6 +47,7 @@ not completed by this slice.
 - [ ] Complete typography, spacing, radius, elevation and motion token coverage.
 - [x] Separate native theme/core, controls, forms, feedback, data, shell and overlay packages.
 - [x] Initial interactive controls, text input, Markdown, DiffView, SplitView and Dialog evidence.
+- [x] Initial 1,000-recipe matrix across 15 families with all-entry native mount coverage.
 - [ ] Complete keyboard/focus/accessible-state/variant story matrices.
 - [x] Thai text and overflow-free 1100×760 / 800×600 headless captures.
 
@@ -54,8 +55,8 @@ not completed by this slice.
 
 - [ ] Thread/timeline/composer/tool/approval/model/diff/agent-status components.
 - [ ] Local deterministic streaming and unknown-data fixtures.
-- [ ] Application shell and component explorer.
-- [ ] No live model usage or fabricated live-connection state.
+- [x] Initial desktop showcase and 1,000-recipe component explorer with native search/filtering.
+- [x] No live model usage or fabricated live-connection state.
 
 ### P5 — Hardening and release candidates
 

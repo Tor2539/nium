@@ -77,6 +77,25 @@ The gallery includes native buttons/switches, text editing, cards/callouts/badge
 Markdown, DiffView, SplitView/Sidebar and a real dialog. It runs entirely from local examples,
 with no host application, external model or backend integration.
 
+### Nium Elements — 1,000 native recipes
+
+`nium-elements` adds exactly 1,000 concrete recipes across 15 families. Recipes are orthogonal
+configurations of reusable builders, not rename-only packages or 1,000 copied Rust types. The
+native controls cover variants, sizes and interaction states; Nium-owned compositions add panels,
+metric cards, empty states, page headers, form grids, action bars and desktop shells.
+
+Run the interactive studio with:
+
+```sh
+cargo run -p nium-elements-studio
+cargo test -p nium-elements -p nium-elements-studio
+```
+
+The studio provides a desktop showcase, native search, family filters, bounded pagination,
+light/dark appearances and event-producing recipe previews. See `docs/nium/ELEMENTS.md` for the
+coverage matrix and `docs/nium/ELEMENTS_EVIDENCE.md` for tests and real renderer captures. These
+focused results are not a production-stability, cross-platform or steady-state performance claim.
+
 ## Current language boundary
 
 Implemented in the first slice:
