@@ -1,10 +1,13 @@
 #![forbid(unsafe_code)]
 //! Native browser and interactive showcase for Nium Elements.
 
+mod capture;
 mod catalog_page;
 mod chrome;
 mod recipe_page;
 mod showcase;
+
+pub use capture::{capture_relative_path, capture_selection};
 
 use nium::{AppSpec, Cx, El, TextEdit};
 use nium_elements::{Family, PreviewValues, Recipe, search};

@@ -73,6 +73,12 @@ fn first_recipe(kit: &NiumKit) -> nium::El {
 Every preview callback includes the stable recipe ID and a typed `EventAction`. The sample labels
 and content belong to previews only; application composition does not require those sample values.
 
+## Visual catalogue
+
+The [100-component capture index](../../captures/nium-elements-100/INDEX.md) links to 100 separate
+native GPU PNGs across every family, plus ten contact sheets for quick review. Regeneration commands,
+verification details and evidence boundaries are recorded in [ELEMENTS_EVIDENCE.md](ELEMENTS_EVIDENCE.md).
+
 ## Verification boundary
 
 The focused gate checks matrix counts, unique IDs, discovery, composition trees, interactions,

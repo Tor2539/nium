@@ -19,6 +19,14 @@ demo/**/*-strip.png
 !/captures/nium-elements/desktop-recipe.json
 !/captures/nium-elements/top-tabs-recipe.json
 !/captures/nium-elements/light.json
+!/captures/nium-elements-100/
+/captures/nium-elements-100/*
+!/captures/nium-elements-100/elements/
+/captures/nium-elements-100/elements/*
+!/captures/nium-elements-100/elements/*.png
+!/captures/nium-elements-100/*.png
+!/captures/nium-elements-100/INDEX.md
+!/captures/nium-elements-100/manifest.json
 /.lab-output/
 __pycache__/
 *.pyc

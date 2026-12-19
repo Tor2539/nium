@@ -5,7 +5,7 @@ Nium Elements tests and real native renderer captures on the current macOS devel
 
 ## Behavioral and native-tree checks
 
-`cargo test -p nium-elements -p nium-elements-studio` runs 14 integration tests:
+`cargo test -p nium-elements -p nium-elements-studio` runs 17 integration tests:
 
 - The generated catalogue has exactly 1,000 unique, stable IDs across the documented 15-family
   matrix; direct lookup and multi-word, case-insensitive search are covered.
@@ -79,6 +79,30 @@ cargo run -p nium-elements-studio -- \
 Add `--script captures/nium-elements/light.json` (or another included script) before `--snap` for
 an interaction-driven scene. The narrow scene uses `--size 800x700` and the
 `studio-dark-800[-tree].{png,json}` output names.
+
+## 100 individual native component captures
+
+[`captures/nium-elements-100/INDEX.md`](../../captures/nium-elements-100/INDEX.md) links to **100
+separate full-size PNGs**, one selected recipe per file. The exact family allocation is Button 12,
+IconButton 8, Link 8, Slider 6, ListRow 6, Badge 6, Callout 5, DescriptionList 5, Panel 8,
+MetricCard 6, EmptyState 5, PageHeader 5, FormGrid 5, Toolbar 5, and DesktopShell 10. This gives the
+review set all 15 families and multiple named variants rather than 100 repetitions of one default.
+
+`cargo run -p nium-elements-studio --bin element-capture` renders the sequence through one
+`HeadlessStepper` / GPU device at 760×680 with scale 1, strict element keys, and GPU timestamps off.
+It checks layout overflow, duplicate keys and RGBA buffer length for each recipe. PNG encoding and
+writes run on a bounded worker channel (capacity two) rather than doing file I/O in the frame loop.
+The output includes a manifest and all 100 individual files. `python3 scripts/nium/contact_sheets.py`
+uses FFmpeg to make ten 2-column × 5-row viewing sheets and the index; the sheets are viewing aids,
+not substitutes for the individual captured images. It also checks the exact file set, unique IDs,
+and PNG dimensions.
+
+The current run completed all 100 captures with no capture-time overflow or duplicate-key finding.
+Automated post-capture inspection confirmed 100 unique IDs, the allocation above, all 100 PNGs at
+760×680, and all 10 sheets at 1,080×2,420. These are static native-renderer evidence only; they do
+not add screen-reader or cross-platform verification. Visual review caught the eight-field Spacious
+FormGrid overlapping the header and ID at the initial shorter viewport; the final 760×680 canvas
+keeps every field and the metadata separate, and all 100 images were regenerated at that size.
 
 ## Remaining boundaries
 
