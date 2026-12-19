@@ -1,0 +1,15 @@
+component Counter {
+    state count: Int = 0
+
+    view {
+        Column(gap: 16, padding: 32) {
+            Text("Nium Counter — ตัวนับ")
+            Text(count)
+            Button(
+                key: "counter/increment",
+                label: "เพิ่ม",
+                on_press: count += 1,
+            )
+        }
+    }
+}

@@ -1,0 +1,16 @@
+[package]
+name = "nium-compiler"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+description = "Static semantic validation and deterministic Rust code generation for Nium."
+
+[[bin]]
+name = "niumc"
+path = "src/main.rs"
+
+[dependencies]
+nium-lang = { workspace = true }
+
+[lints]
+workspace = true

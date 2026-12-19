@@ -920,6 +920,25 @@ dependencies = [
 ]
 
 [[package]]
+name = "nium-compiler"
+version = "0.1.0"
+dependencies = [
+ "nium-lang",
+]
+
+[[package]]
+name = "nium-counter"
+version = "0.1.0"
+dependencies = [
+ "nium",
+ "nium-compiler",
+]
+
+[[package]]
+name = "nium-lang"
+version = "0.1.0"
+
+[[package]]
 name = "nonmax"
 version = "0.5.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"

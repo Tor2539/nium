@@ -1,106 +1,83 @@
-# Rune
+# Nium
 
-A native GPU-rendered Rust UI framework for macOS, Windows, Linux, iOS, Android and the web, with its own renderer, text, layout and springs.
+Nium is an independent, Rust-native declarative UI language and GPU framework for
+beautiful, fast and stable desktop applications.
 
-Every app can run headless, so an agent can render to PNG, dump the element tree and drive it with scripted input.
+The repository preserves the complete source and history of its original MIT-licensed Rune
+runtime base at `3640fa19f1bd571c90d026432878199720c6f1af`. Nium's language, semantic
+compiler and generated applications use the public `nium` Rust API across retained native
+runtime, GPU, text, input and accessibility layers. See `docs/nium/README.md` and the root
+license/provenance files.
 
-<p align="center">
-  <a href="demo/rune.mp4">
-    <img src="demo/rune-poster.png" alt="Rune in motion: real apps, rune-kit components and GPU effects" width="100%">
-  </a>
-</p>
+> **Current status:** the language vertical slice works locally on macOS. This is not yet a
+> complete language, a finished Nymoru theme kit, a cross-platform release or a green full
+> upstream runtime gate. See `docs/nium/ROADMAP.md` and `docs/nium/BASELINE_2026-12-19.md`.
 
-<p align="center">
-  <img src="demo/opencode/session-top.png" alt="A coding agent app built with Rune" width="100%">
-</p>
+## A component written in Nium
 
-<p align="center">
-  <img src="demo/light/chat.png" alt="Lit chat interface" width="49%">
-  <img src="demo/kit/diff-split-dark.png" alt="Split diff component" width="49%">
-</p>
-<p align="center">
-  <img src="demo/fx/liquid-metal.png" alt="Liquid metal effect" width="49%">
-  <img src="demo/settings-dark.png" alt="Settings window" width="49%">
-</p>
+`examples/nium-counter/counter.nium` contains:
 
-```rust
-fn view(s: &State, _: &mut Cx<State>) -> El {
-    let t = tok::theme(true);
-    let label = text(if s.on { "Lights on" } else { "Lights off" })
-        .font(type_::TITLE).color(t.text);
-    let knob = el().key("knob").size(18.0, 18.0).radius(9.0).fill(t.knob)
-        .absolute(if s.on { 18.0 } else { 2.0 }, 2.0);
-    let switch = el().key("switch").role("switch").label("Lights").checked(s.on)
-        .focusable(true).size(38.0, 22.0).radius(11.0)
-        .fill(if s.on { tok::accent(0, true) } else { t.control_off })
-        .motion(motion::SNAPPY)
-        .on_press(|s: &mut State| s.on = !s.on)
-        .child(knob);
-    col().w_full().h_full().center().gap(16.0).fill(t.bg).child(label).child(switch)
+```nium
+component Counter {
+    state count: Int = 0
+
+    view {
+        Column(gap: 16, padding: 32) {
+            Text("Nium Counter — ตัวนับ")
+            Text(count)
+            Button(
+                key: "counter/increment",
+                label: "เพิ่ม",
+                on_press: count += 1,
+            )
+        }
+    }
 }
 ```
 
-## Use it with your agent
+The component build parses the source, validates element/state/action types and emits a safe
+inline Rust module. It does not use a WebView, JavaScript or arbitrary Rust snippets.
 
-Give your coding agent this repo. Have it start from [`examples/hello`](examples/hello), the [examples index](examples/README.md), and [`crates/rune/README.md`](crates/rune/README.md), then check its own work headlessly by rendering PNGs and inspecting the element tree.
-
-> Build me a <thing> with Rune (github.com/anomalyco/rune). Start from examples/hello and check your work headlessly.
-
-## Add it
-
-```toml
-[dependencies]
-rune = { git = "https://github.com/anomalyco/rune", rev = "<dev rev>" }
-```
-
-Rune is pre-release. Pin a rev of `dev`; `dev` is never rewritten. Rune ships zero vendored crates
-and requires no `[patch.crates-io]` entries in downstream workspaces. See
-[Depending on Rune](crates/rune/README.md#depending-on-rune) for details. To build from an internal
-mirror or without network, see
-[From a mirror or without network](crates/rune/README.md#from-a-mirror-or-without-network); every
-Rune line must use the same URL as well as the same `rev`, and
-[`scripts/check_rune_pins.py`](scripts/check_rune_pins.py) checks that on each bump.
-
-On Windows, the MSVC toolchain (`x86_64-pc-windows-msvc`, rustup's default) needs only the Visual
-Studio C++ build tools rustup asks for. The GNU toolchain (`x86_64-pc-windows-gnu`) also needs
-MinGW-w64's binutils on `PATH`: `windows-link` imports with `raw-dylib`, rustc makes those import
-libraries with `dlltool` on GNU targets, and the `dlltool` in rustup's `rust-mingw` can't run
-without an `as` it doesn't ship ([rust-lang/rust#140704](https://github.com/rust-lang/rust/issues/140704)).
-Install [MSYS2](https://www.msys2.org), run `pacman -S mingw-w64-ucrt-x86_64-binutils`, and put
-`C:\msys64\ucrt64\bin` on `PATH` (or build with `RUSTFLAGS=-Cdlltool=C:\msys64\ucrt64\bin\dlltool.exe`).
-
-### Development builds on crates.io
-
-Pinning a `dev` git revision above remains the supported way to use Rune. Maintainers stage, verify,
-and publish 30-crate `0.0.0-dev.N` development snapshots under `rune-ui` (with `[lib] name = "rune"`,
-eighteen `rune-ui-*` internal crates, five vendored forks, and six public companion crates:
-`rune-ui-register` / `rune_register`, `rune-ui-highlights` / `rune_highlights`,
-`rune-ui-headless` / `rune_headless`, `rune-ui-mermaid` / `rune_mermaid`,
-`rune-ui-kit-core` / `rune_kit_core`, and `rune-ui-kit` / `rune_kit`) using
-`scripts/publish-crates.sh --version <ver> --rev <rev>` (dry run by default; `--publish --wait`
-uploads in dependency order without modifying committed manifests). Consumers of `rune-ui` and its companion crates need no `[patch.crates-io]` entries.
-
-### CLI (`rune`)
-
-Install the cross-platform CLI (`crates/rune-cli`) to scaffold new projects, verify Rune pins, run the guarded hot-reload / watch-and-restart dev loop, and build signed desktop packages without Bash or Python:
+## Verified development slices
 
 ```sh
-cargo install --git https://github.com/anomalyco/rune --rev <dev rev> rune-cli
-rune new my-app
-cd my-app
-rune dev
-rune bundle
+cargo test -p nium-lang -p nium-compiler -p nium-counter
+cargo run -p nium-counter
+
+# Deterministic GPU frame and element/accessibility tree in debug builds.
+cargo run -p nium-counter -- \
+  --snap captures/nium-language/counter.png \
+  --tree captures/nium-language/counter-tree.json \
+  --size 960x560 --scale 2 --settle
+
+# Explicit standalone compiler check / Rust emission.
+cargo run -p nium-compiler --bin niumc -- path/to/input.nium
+cargo run -p nium-compiler --bin niumc -- path/to/input.nium --emit path/to/generated.rs
 ```
 
-See [`crates/rune-cli/README.md`](crates/rune-cli/README.md) for `rune new`, `rune dev`, `rune bundle`, `rune check`, `rune doctor`, and `rune.toml` / `[package.metadata.rune.*]` options.
+The example's current interaction tests prove real rendering of static and count-dependent
+text, pointer-driven state changes and keyboard activation with Enter. Generated components
+use stable keys and accessible button roles. The Counter image is actual renderer output;
+its appearance is an early default theme, not a finished visual-design system.
 
-[Docs](crates/rune/README.md) · [Migrating from React](REACT.md) · [Moving from Electron](ELECTRON.md) · [CLI](crates/rune-cli/README.md) · [Components](crates/rune-kit/README.md) · [Live Component Gallery](https://anoma.ly/rune/components/) · [Examples](examples) · [Changelog](CHANGELOG.md)
+## Current language boundary
 
-## Contributing
+Implemented in the first slice:
 
-We don't take pull requests. Have your agent [open an issue](https://github.com/anomalyco/rune/issues)
-describing the bug or idea, and our agents usually turn it around fast.
+- One component with typed primitive state (`Bool`, `Int`, `Float`, `String`).
+- `Column`, `Row`, `Text` and `Button` nesting.
+- `gap`/`padding`, required Button keys/labels/actions and `+=` numeric state actions.
+- Unicode string contents, explicit diagnostics, deterministic safe Rust modules and CLI IO.
+- Semantic errors for invalid state values, unknown bindings/elements/attributes and
+  incompatible event actions.
 
-To report a security vulnerability privately, see [SECURITY.md](SECURITY.md) — please do not open a public issue.
+Later work includes imports, collections, additional element/style contracts, a formatter,
+`nium` (not only `niumc`) project commands, the Nymoru Theme Kit, expanded Foundation and
+Agent UI kits, Nium Studio and native cross-platform evidence.
 
-MIT, © Anomaly. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for third-party assets bundled in Rune.
+## Source provenance and licensing
+
+The full imported source, Git history, upstream MIT notice and third-party attribution are
+preserved. New Nium-specific changes are recorded under `changelog/unreleased/` and in the
+separate `docs/nium/` campaign files. No automatic framework/application update mechanism is
+enabled by the public Nium facade or example.
